@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Форум — PIXEL PRESS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="desktop-icons">
+    <a class="icon" href="index.html"><span class="pic">💾</span><b>Головна</b></a>
+    <a class="icon" href="articles.html"><span class="pic">📁</span><b>Статті</b></a>
+    <a class="icon" href="forum.html"><span class="pic">💬</span><b>Форум</b></a>
+    <a class="icon" href="index.html#contacts"><span class="pic">✉️</span><b>Пошта</b></a>
+  </div>
+
+  <div class="window" id="top">
+    <div class="titlebar">
+      <span class="ico">💬</span>
+      <span class="title">Форум Pixel Press</span>
+      <span class="btns">
+        <a class="btn-sys" href="#top">_</a>
+        <a class="btn-sys" href="#top">□</a>
+        <a class="btn-sys" href="index.html">✕</a>
+      </span>
+    </div>
+
+    <div class="menubar">
+      <a href="index.html">Головна</a>
+      <a href="articles.html">Статті</a>
+      <a href="forum.html" class="active">Форум</a>
+      <a href="index.html#contacts">Контакти</a>
+    </div>
+
+    <div class="addressbar">
+      <a class="button" href="forum.html">⬅ До тем</a>
+      <div class="field" id="addr">pixelpress.net/forum</div>
+    </div>
+
+    <div class="content" id="app">
+      <noscript>Для роботи форуму потрібен JavaScript.</noscript>
+    </div>
+
+    <div class="statusbar">
+      <div id="status">Pixel Press · Форум</div>
+      <div>💽 Pixel Press</div>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <a class="button start" href="index.html">💿 Меню</a>
+    <a class="task off" href="index.html">🎮 Головна</a>
+    <a class="task" href="forum.html">💬 Форум</a>
+    <div class="tray">🔊 &nbsp;Pixel Press</div>
+  </div>
+
+<script>
+(function () {
+  var KEY = 'pixelpress_forum_v1';
+  var NAME_KEY = 'pixelpress_forum_name';
+  var app = document.getElementById('app');
+  var addr = document.getElementById('addr');
+  var status = document.getElementById('status');
+
+  /* ---------- сховище (зараз — localStorage; див. save()/load()) ---------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var d = JSON.parse(raw); if (d && d.topics) return d; }
+    } catch (e) {}
+    return seed();
+  }
+  function save(d) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; }
+  }
+  function getName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+  function setName(n) { try { localStorage.setItem(NAME_KEY, n); } catch (e) {} }
+
+  function seed() {
+    var now = Date.now();
+    var d = { next: 4, topics: [
+      { id: 1, title: 'Ласкаво просимо на форум Pixel Press!', author: 'Адмін', created: now - 86400000 * 3,
+        posts: [
+          { author: 'Адмін', time: now - 86400000 * 3, text: 'Привіт усім! Тут можна обговорювати наші статті, ділитися улюбленими іграми і просто спілкуватися.\nБудьте ввічливі :)' }
+        ] },
+      { id: 2, title: 'Обговорення: SuperTuxKart', author: 'Адмін', created: now - 86400000 * 2,
+        posts: [
+          { author: 'Адмін', time: now - 86400000 * 2, text: 'Прочитали рецензію? Ділімося враженнями: які траси і режими вам найбільше сподобались?' },
+          { author: 'Гравець_2000', time: now - 86400000, text: 'Футбол карами — найкращий режим, жодних сумнівів! Грали з друзями до ранку :D' }
+        ] },
+      { id: 3, title: 'Яку гру порецензувати наступною?', author: 'Адмін', created: now - 86400000,
+        posts: [
+          { author: 'Адмін', time: now - 86400000, text: 'Пропонуйте ігри для наступних рецензій: інді, ретро, будь-що, що вас зачепило.' }
+        ] }
+    ] };
+    save(d);
+    return d;
+  }
+
+  /* ---------- допоміжні ---------- */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmtText(s) {
+    return esc(s).replace(/\n/g, '<br>')
+      .replace(/:\)/g, '🙂').replace(/:D/g, '😃').replace(/:\(/g, '🙁').replace(/;\)/g, '😉');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(t) {
+    var d = new Date(t);
+    return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  var AVATARS = ['👾', '🎮', '🕹️', '💿', '🖱️', '👽', '🤖', '🐧', '🚀', '⭐'];
+  function avatar(name) {
+    var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return AVATARS[h % AVATARS.length];
+  }
+  function countPosts(d, name) {
+    var c = 0;
+    d.topics.forEach(function (t) { t.posts.forEach(function (p) { if (p.author === name) c++; }); });
+    return c;
+  }
+  function rank(name, c) {
+    if (name === 'Адмін') return 'Адміністратор';
+    return c >= 8 ? 'Ветеран форуму' : c >= 3 ? 'Учасник' : 'Новачок';
+  }
+  function lastPost(t) { return t.posts[t.posts.length - 1]; }
+
+  /* ---------- екрани ---------- */
+  function renderList() {
+    var d = load();
+    addr.textContent = 'pixelpress.net/forum';
+    document.title = 'Форум — PIXEL PRESS';
+    var topics = d.topics.slice().sort(function (a, b) { return lastPost(b).time - lastPost(a).time; });
+    var rows = topics.map(function (t) {
+      var lp = lastPost(t);
+      return '<tr><td class="ico">' + (t.posts.length > 1 ? '📂' : '📄') + '</td>' +
+        '<td><a class="topic" href="#t' + t.id + '">' + esc(t.title) + '</a><span class="by">Автор: ' + esc(t.author) + ', ' + fmtDate(t.created) + '</span></td>' +
+        '<td class="num">' + (t.posts.length - 1) + '</td>' +
+        '<td class="last">' + fmtDate(lp.time) + '<br>від <b>' + esc(lp.author) + '</b></td></tr>';
+    }).join('');
+    app.innerHTML =
+      '<div class="forum-head"><div class="forum-crumbs">🏠 <a href="index.html">Головна</a> » <b>Форум</b></div>' +
+      '<a class="button primary" href="#new">✏ Нова тема</a></div>' +
+      '<p class="forum-note">ℹ Повідомлення зберігаються у вашому браузері (на цьому пристрої). Інші відвідувачі їх не бачать.</p>' +
+      '<table class="forum"><thead><tr><th></th><th>Тема</th><th class="num">Відповідей</th><th class="last">Останнє повідомлення</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="4" class="forum-empty">Тем ще немає. Створіть першу!</td></tr>') + '</tbody></table>';
+    status.textContent = 'Тем: ' + d.topics.length;
+  }
+
+  function postHtml(d, p) {
+    var c = countPosts(d, p.author);
+    return '<div class="post"><div class="post-user"><div class="avatar">' + avatar(p.author) + '</div>' +
+      '<div><span class="nick">' + esc(p.author) + '</span><span class="rank">' + rank(p.author, c) + '</span><br>Повідомлень: ' + c + '</div></div>' +
+      '<div class="post-body"><div class="post-meta">📅 ' + fmtDate(p.time) + '</div><div class="post-text">' + fmtText(p.text) + '</div></div></div>';
+  }
+
+  function formHtml(withTitle, btn) {
+    return '<form class="forum-form" id="f" autocomplete="off">' +
+      '<h3>' + (withTitle ? '✏ Нова тема' : '💬 Ваша відповідь') + '</h3>' +
+      '<label for="f-name">Ім\'я (нік)</label><input type="text" id="f-name" maxlength="30" value="' + esc(getName()) + '">' +
+      (withTitle ? '<label for="f-title">Назва теми</label><input type="text" id="f-title" maxlength="100">' : '') +
+      '<label for="f-text">Повідомлення</label><textarea id="f-text" maxlength="2000"></textarea>' +
+      '<div class="row"><button type="submit" class="button primary">' + btn + '</button>' +
+      '<span class="err" id="f-err"></span><span class="cnt">до 2000 символів · смайли :) :D ;) :(</span></div></form>';
+  }
+
+  var lastSubmit = 0;
+  function validate(name, text, title) {
+    if (!name.trim()) return 'Вкажіть ім\'я.';
+    if (title !== null && !title.trim()) return 'Вкажіть назву теми.';
+    if (!text.trim()) return 'Напишіть повідомлення.';
+    if (Date.now() - lastSubmit < 3000) return 'Зачекайте кілька секунд.';
+    return '';
+  }
+
+  function renderTopic(id) {
+    var d = load();
+    var t = d.topics.filter(function (x) { return x.id === id; })[0];
+    if (!t) { location.hash = ''; return; }
+    addr.textContent = 'pixelpress.net/forum/topic-' + t.id;
+    document.title = t.title + ' — Форум — PIXEL PRESS';
+    app.innerHTML =
+      '<div class="forum-head"><div class="forum-crumbs">🏠 <a href="index.html">Головна</a> » <a href="#">Форум</a> » <b>' + esc(t.title) + '</b></div>' +
+      '<a class="button" href="#">⬅ До списку тем</a></div>' +
+      '<h2 class="topic-title">' + esc(t.title) + '</h2>' +
+      t.posts.map(function (p) { return postHtml(d, p); }).join('') +
+      formHtml(false, 'Відправити');
+    status.textContent = 'Повідомлень у темі: ' + t.posts.length;
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('f-name').value.trim();
+      var text = document.getElementById('f-text').value;
+      var err = validate(name, text, null);
+      if (err) { document.getElementById('f-err').textContent = err; return; }
+      var data = load();
+      var tt = data.topics.filter(function (x) { return x.id === id; })[0];
+      tt.posts.push({ author: name, time: Date.now(), text: text.slice(0, 2000) });
+      if (!save(data)) { document.getElementById('f-err').textContent = 'Не вдалося зберегти (сховище браузера недоступне).'; return; }
+      setName(name); lastSubmit = Date.now();
+      renderTopic(id);
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+  }
+
+  function renderNew() {
+    addr.textContent = 'pixelpress.net/forum/new';
+    app.innerHTML =
+      '<div class="forum-head"><div class="forum-crumbs">🏠 <a href="index.html">Головна</a> » <a href="#">Форум</a> » <b>Нова тема</b></div>' +
+      '<a class="button" href="#">⬅ До списку тем</a></div>' + formHtml(true, 'Створити тему');
+    status.textContent = 'Нова тема';
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('f-name').value.trim();
+      var title = document.getElementById('f-title').value.trim();
+      var text = document.getElementById('f-text').value;
+      var err = validate(name, text, title);
+      if (err) { document.getElementById('f-err').textContent = err; return; }
+      var data = load();
+      var now = Date.now();
+      var topic = { id: data.next++, title: title.slice(0, 100), author: name, created: now, posts: [{ author: name, time: now, text: text.slice(0, 2000) }] };
+      data.topics.push(topic);
+      if (!save(data)) { document.getElementById('f-err').textContent = 'Не вдалося зберегти (сховище браузера недоступне).'; return; }
+      setName(name); lastSubmit = Date.now();
+      location.hash = '#t' + topic.id;
+    });
+  }
+
+  function route() {
+    var h = location.hash;
+    var m = /^#t(\d+)$/.exec(h);
+    if (m) renderTopic(parseInt(m[1], 10));
+    else if (h === '#new') renderNew();
+    else renderList();
+    if (h !== '#top') window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 1. ЗМІНІТЬ НАЗВУ СТАТТІ (вкладка браузера) -->
+  <title>Назва вашої статті — PIXEL PRESS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  ЯК СТВОРИТИ НОВУ СТАТТЮ (інструкція)                        ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║  1. Скопіюйте цей файл і назвіть його, наприклад:            ║
+  ║     article-cyberpunk.html  (латиницею, без пробілів)       ║
+  ║  2. Відкрийте копію в будь-якому текстовому редакторі        ║
+  ║  3. Шукайте позначки "ЗМІНІТЬ" — там ваш текст/картинки      ║
+  ║  4. Блоки, які не потрібні, просто видаліть                  ║
+  ║  5. Картинки покладіть у папку images/ поруч із файлами      ║
+  ║     і вкажіть src="images/назва.jpg"                         ║
+  ║  6. Додайте статтю в список: articles.html (там є шаблон)    ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+
+  <div class="desktop-icons">
+    <a class="icon" href="index.html"><span class="pic">💾</span><b>Головна</b></a>
+    <a class="icon" href="articles.html"><span class="pic">📁</span><b>Статті</b></a>
+    <a class="icon" href="forum.html"><span class="pic">💬</span><b>Форум</b></a>
+    <a class="icon" href="index.html#contacts"><span class="pic">✉️</span><b>Пошта</b></a>
+  </div>
+
+  <div class="window article-window">
+    <div class="titlebar">
+      <span class="ico">📄</span>
+      <!-- 2. ЗМІНІТЬ: назва у заголовку вікна -->
+      <span class="title">Назва вашої статті</span>
+      <span class="btns">
+        <a class="btn-sys" href="#top">_</a>
+        <a class="btn-sys" href="#top">□</a>
+        <a class="btn-sys" href="articles.html">✕</a>
+      </span>
+    </div>
+
+    <div class="menubar">
+      <a href="index.html">Головна</a>
+      <a href="articles.html" class="active">Статті</a>
+      <a href="forum.html">Форум</a>
+      <a href="index.html#contacts">Контакти</a>
+    </div>
+
+    <div class="addressbar">
+      <a class="button" href="articles.html">⬅ До списку</a>
+      <!-- ЗМІНІТЬ: назву файлу статті -->
+      <div class="field">pixelpress.net/articles/nazva-statti</div>
+    </div>
+
+    <div class="content article-page" id="top">
+
+      <!-- ===================== ЗАГОЛОВОК ===================== -->
+      <h1 class="article-title">Назва вашої статті: яскравий і зрозумілий заголовок</h1>
+      <div class="meta">
+        <!-- ЗМІНІТЬ: розділ, автора і дату -->
+        <span class="tag">Рецензія</span> · Автор: Ваше ім'я · 09.12.2026 · ⏱ 5 хв читання
+      </div>
+
+      <!-- ===================== ГОЛОВНЕ ЗОБРАЖЕННЯ (обкладинка) =====================
+           ЗМІНІТЬ src на свій файл, наприклад src="images/cover.jpg" -->
+      <figure class="figure wide">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82ff'/%3E%3Cstop offset='.55' stop-color='%237a5cff'/%3E%3Cstop offset='1' stop-color='%23ff5fcf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='500' fill='url(%23g)'/%3E%3Ctext x='600' y='240' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EГОЛОВНЕ ЗОБРАЖЕННЯ%3C/text%3E%3Ctext x='600' y='300' font-size='28' font-family='Arial' fill='white' text-anchor='middle'%3EЗамініть src на images/ваш-файл.jpg%3C/text%3E%3C/svg%3E"
+             alt="Опис зображення для людей, які його не бачать">
+        <figcaption>Підпис до зображення. Можна вказати джерело чи автора скриншота.</figcaption>
+      </figure>
+
+      <!-- ===================== ВСТУП (виділений абзац) ===================== -->
+      <p class="lead">
+        Вступ до статті — 2–3 речення, які пояснюють, про що текст і чому його варто читати.
+        Цей абзац виділено більшим шрифтом.
+      </p>
+
+      <!-- ===================== ПАСПОРТ ГРИ (необов'язково) =====================
+           Видаліть блок, якщо стаття не про конкретну гру -->
+      <div class="infobox">
+        <h3>🎮 Паспорт гри</h3>
+        <table class="props">
+          <tr><th>Назва</th><td>Назва гри</td></tr>
+          <tr><th>Розробник</th><td>Студія</td></tr>
+          <tr><th>Платформи</th><td>PC, PlayStation, Xbox</td></tr>
+          <tr><th>Жанр</th><td>Пригодницька гра</td></tr>
+          <tr><th>Дата виходу</th><td>01.01.2026</td></tr>
+        </table>
+      </div>
+
+      <!-- ===================== РОЗДІЛ 1 ===================== -->
+      <h2>Перший розділ</h2>
+      <p>
+        Тут пишіть основний текст. Кожен абзац — окремий тег &lt;p&gt;. Щоб почати новий абзац,
+        скопіюйте рядок з &lt;p&gt; ... &lt;/p&gt;. Слова можна <b>виділяти жирним</b> або
+        <i>курсивом</i>.
+      </p>
+
+      <!-- Зображення, яке «обтікає» текст ЗЛІВА.
+           Щоб було справа — замініть class="figure left" на "figure right" -->
+      <figure class="figure left">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23c9b8ff'/%3E%3Ctext x='200' y='150' font-size='26' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EКАРТИНКА ЗЛІВА%3C/text%3E%3C/svg%3E"
+             alt="Опис зображення">
+        <figcaption>Підпис до малої картинки</figcaption>
+      </figure>
+      <p>
+        Цей текст обтікає зображення зліва. Таким чином можна вставляти скриншоти прямо між
+        абзацами, не ламаючи читання. Якщо абзаців достатньо, картинка опиниться поруч із ними.
+        Додайте ще кілька речень, щоб побачити, як текст огортає картинку, а потім продовжує
+        рядок на повну ширину.
+      </p>
+      <p>
+        Ще один абзац поруч із картинкою. Чим довший текст, тим природніше виглядає обтікання.
+        Це типовий прийом ігрових журналів 2000-х.
+      </p>
+
+      <div class="clear"></div>
+
+      <!-- ===================== РОЗДІЛ 2: ГАЛЕРЕЯ ===================== -->
+      <h2>Галерея скриншотів</h2>
+      <p>Клікніть на скриншот, щоб відкрити його в повному розмірі в новій вкладці.</p>
+      <!-- Для більшої кількості картинок скопіюйте блок <a> ... </a>.
+           Колонок буде автоматично стільки, скільки влізе. -->
+      <div class="gallery">
+        <a href="images/screen1.jpg" target="_blank">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' fill='%2336d6ff'/%3E%3Ctext x='200' y='135' font-size='24' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EСкриншот 1%3C/text%3E%3C/svg%3E" alt="Скриншот 1">
+          <span>Підпис 1</span>
+        </a>
+        <a href="images/screen2.jpg" target="_blank">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' fill='%23ff5fcf'/%3E%3Ctext x='200' y='135' font-size='24' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EСкриншот 2%3C/text%3E%3C/svg%3E" alt="Скриншот 2">
+          <span>Підпис 2</span>
+        </a>
+        <a href="images/screen3.jpg" target="_blank">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' fill='%23b6ff3b'/%3E%3Ctext x='200' y='135' font-size='24' font-family='Arial' font-weight='bold' fill='%231d3b00' text-anchor='middle'%3EСкриншот 3%3C/text%3E%3C/svg%3E" alt="Скриншот 3">
+          <span>Підпис 3</span>
+        </a>
+      </div>
+
+      <!-- ===================== РОЗДІЛ 3: ЦИТАТА І СПИСОК ===================== -->
+      <h2>Цитата та список</h2>
+      <blockquote>Тут можна вставити вдалу цитату, фразу розробника або ваш висновок.</blockquote>
+      <ul>
+        <li>Перший пункт списку</li>
+        <li>Другий пункт списку</li>
+        <li>Третій пункт списку</li>
+      </ul>
+
+      <!-- ===================== ВІДЕО (необов'язково) =====================
+           Видаліть блок, якщо відео немає. Вставте код YouTube замість VIDEO_ID,
+           наприклад: https://www.youtube.com/embed/dQw4w9WgXcQ -->
+      <h2>Відео</h2>
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Відео" allowfullscreen></iframe>
+      </div>
+
+      <!-- ===================== ПЛЮСИ І МІНУСИ + ОЦІНКА (для рецензій) ===================== -->
+      <h2>Підсумок</h2>
+      <div class="pros-cons">
+        <div><b>👍 Плюси</b><ul><li>Перший плюс</li><li>Другий плюс</li><li>Третій плюс</li></ul></div>
+        <div><b>👎 Мінуси</b><ul><li>Перший мінус</li><li>Другий мінус</li><li>Третій мінус</li></ul></div>
+      </div>
+      <p><b>Наша оцінка:</b> <span class="score">8 / 10</span></p>
+
+      <!-- ===================== НАВІГАЦІЯ ВНИЗУ ===================== -->
+      <div class="article-nav">
+        <a class="button" href="articles.html">⬅ До всіх статей</a>
+        <a class="button primary" href="#top">⬆ Нагору</a>
+      </div>
+
+    </div>
+
+    <div class="statusbar">
+      <div>Pixel Press · Стаття</div>
+      <div>💽 Pixel Press</div>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <a class="button start" href="index.html">💿 Меню</a>
+    <a class="task off" href="index.html">🎮 Головна</a>
+    <a class="task" href="articles.html">📁 Статті</a>
+    <a class="task off" href="forum.html">💬 Форум</a>
+    <div class="tray">🔊 &nbsp;Pixel Press</div>
+  </div>
+
+</body>
+</html>
