@@ -445,3 +445,91 @@ table.forum .by { display: block; font-size: 11px; color: var(--muted); font-wei
   table.forum td.last, table.forum th.last { display: none; }
   table.forum td.num, table.forum th.num { width: 60px; }
 }
+
+/* ============================================================
+   МУЗИЧНИЙ ПЛЕЄР (стиль Windows Media Player XP)
+   ============================================================ */
+.wmp {
+  display: grid; grid-template-columns: 230px 1fr; gap: 18px;
+  padding: 16px; border-radius: 6px; color: #dfeaff;
+  border: 1px solid var(--blue-d);
+  background: linear-gradient(180deg, #1456d8 0%, #0b2f84 45%, #061a45 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 12px rgba(0,30,90,.35);
+}
+.wmp-cover {
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 72px; background: #0a1f55;
+  border: 2px solid var(--aqua); box-shadow: 0 0 14px rgba(143,211,255,.55);
+}
+.wmp-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wmp-main { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.wmp-now { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--aqua); }
+.wmp-title { margin: 0; font: bold 24px/1.2 "Trebuchet MS", Tahoma, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0,0,40,.7); overflow-wrap: anywhere; }
+.wmp-artist { font-size: 14px; color: #bcd8ff; }
+.wmp-desc { margin: 0; font-size: 13px; line-height: 1.55; color: #dfeaff; max-height: 120px; overflow: auto; padding-right: 4px; }
+.wmp-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.wmp-links a {
+  font-size: 12px; text-decoration: none; padding: 3px 10px; border-radius: 3px;
+  color: var(--ink) !important; border: 1px solid #003c74;
+  background: linear-gradient(180deg, #fff 0%, #f4f3ee 60%, #d8d4c3 100%);
+}
+.wmp-links a:hover { box-shadow: inset 0 0 0 2px #f8b636; }
+
+/* еквалайзер */
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 34px; padding: 4px 6px; background: #04122f; border: 1px solid #2a5bc0; }
+.eq span { flex: 1; max-width: 8px; height: 15%; background: linear-gradient(180deg, #b6ff7a, #3c9d1f); transition: height .2s; }
+.wmp.playing .eq span { animation: eqb .9s ease-in-out infinite; }
+.eq span:nth-child(2n) { animation-duration: .7s !important; }
+.eq span:nth-child(3n) { animation-duration: 1.1s !important; }
+.eq span:nth-child(5n) { animation-duration: .6s !important; }
+@keyframes eqb { 0%,100% { height: 12%; } 50% { height: 100%; } }
+
+/* керування */
+.wmp-seek { display: flex; align-items: center; gap: 8px; font: 12px "Courier New", monospace; color: #fff; }
+.wmp-seek .time { min-width: 40px; text-align: center; }
+.wmp-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ctl {
+  width: 38px; height: 38px; padding: 0; border-radius: 50%; cursor: pointer;
+  font: bold 15px/1 Tahoma, sans-serif; color: #fff !important;
+  border: 1px solid #fff; text-shadow: 0 1px 1px rgba(0,0,60,.6);
+  background: radial-gradient(circle at 30% 25%, #bfe0ff 0, #3d95ff 45%, #0a4fd6 100%);
+  box-shadow: inset 0 0 3px rgba(255,255,255,.8), 0 2px 4px rgba(0,0,40,.5);
+}
+.ctl:hover { filter: brightness(1.12); box-shadow: inset 0 0 0 2px #f8b636, 0 2px 4px rgba(0,0,40,.5); }
+.ctl:active { transform: translateY(1px); }
+.ctl.play { width: 50px; height: 50px; font-size: 20px; background: radial-gradient(circle at 30% 25%, #d6ffb8 0, #5cbf2e 45%, #2f8a14 100%); }
+.ctl.on { box-shadow: inset 0 0 0 2px #f8b636; }
+.wmp-vol { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.wmp-vol input { width: 90px; }
+
+.wmp input[type=range] { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 5px; cursor: pointer; border: 1px solid #04122f; background: linear-gradient(90deg, #7ed34a var(--p,0%), #04122f var(--p,0%)); }
+.wmp-seek input[type=range] { flex: 1; min-width: 0; }
+.wmp input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid #fff; background: radial-gradient(circle at 30% 25%, #bfe0ff, #0a4fd6); }
+.wmp input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #fff; background: radial-gradient(circle at 30% 25%, #bfe0ff, #0a4fd6); }
+.wmp input[type=range]:focus-visible, .ctl:focus-visible { outline: 2px solid #f8b636; outline-offset: 2px; }
+
+/* плейлист */
+.playlist { list-style: none; margin: 0; padding: 0; border: 1px solid #5a7fb8; background: #fff; }
+.playlist li {
+  display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center;
+  padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #d3def2;
+}
+.playlist li:nth-child(even) { background: #f4f8ff; }
+.playlist li:hover { background: #e6f0ff; }
+.playlist li.current { background: #316ac5; color: #fff; }
+.playlist li.current .pl-artist { color: #dbe8ff; }
+.playlist .pl-cover { width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: #eaf2ff; border: 1px solid #7f9db9; overflow: hidden; }
+.playlist .pl-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.playlist .pl-name { font-weight: bold; overflow-wrap: anywhere; }
+.playlist .pl-artist { font-size: 12px; color: var(--muted); }
+.playlist .pl-state { font-size: 18px; }
+.player-empty { padding: 20px; text-align: center; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .wmp { grid-template-columns: 1fr; }
+  .wmp-cover { max-width: 260px; margin: 0 auto; }
+  .wmp-title { font-size: 20px; }
+  .wmp-vol { margin-left: 0; width: 100%; }
+  .wmp-vol input { flex: 1; }
+}
